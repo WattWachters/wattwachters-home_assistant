@@ -2,15 +2,12 @@
   "config": {
     "step": {
       "user": {
-        "title": "WattWachters koppelen",
-        "description": "Vul de naam van jouw stad/dorp in, zoals opgegeven door je coöperatie.",
+        "title": "WattWachters NL koppelen",
+        "description": "Kies jouw stad/dorp uit de lijst.",
         "data": {
           "dorp": "Stad/dorp"
         }
       }
-    },
-    "error": {
-      "leeg": "Vul een stad/dorp in."
     },
     "abort": {
       "already_configured": "Dit stad/dorp is al gekoppeld."

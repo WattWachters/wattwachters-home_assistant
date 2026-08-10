@@ -1,11 +1,11 @@
 {
   "domain": "wattwachters",
-  "name": "WattWachters",
+  "name": "WattWachters NL",
   "codeowners": ["@WattWachters"],
   "config_flow": true,
   "documentation": "https://github.com/WattWachters/wattwachters-home-assistant",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/WattWachters/wattwachters-home-assistant/issues",
   "requirements": [],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

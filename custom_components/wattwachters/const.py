@@ -8,18 +8,26 @@ CONF_DORP = "dorp"
 API_BASE = "https://api.wattwachters.nl/v1/advies"
 UPDATE_INTERVAL = timedelta(seconds=30)  # ruim binnen de 60/minuut-limiet van de API
 
-# Naamgevingspatroon (vastgelegd besluit, zelfde credentials als MQTT):
-# account WattWachter_<Dorp>, wachtwoord <Dorp>MQTT.
-def username_for(dorp: str) -> str:
-    return f"WattWachter_{dorp}"
+# Vaste, expliciete lijst van bekende dorpen — GEEN vrije tekstinvoer meer.
+# Reden: een vrij tekstveld liet typefouten toe (bv. "Elecom" i.p.v. "Ellecom"),
+# wat via het username_for/password_for-patroon een niet-bestaand account opleverde
+# en een verwarrende "ongeldige inloggegevens"-foutmelding gaf voor iets wat de
+# gebruiker zelf nooit heeft ingetypt. Met een keuzelijst is dat onmogelijk.
+#
+# De credentials zijn bewust niet geheim (open, laagdrempelig ontwerp — zie
+# de deelnemer-handleidingen) en staan daarom gewoon direct in deze lijst,
+# in plaats van via een patroon te worden afgeleid uit vrije tekst.
+DORPEN = {
+    "Ellecom": {
+        "username": "WattWachter_Ellecom",
+        "password": "EllecomMQTT",
+        "area": "ellecom",
+    },
+}
 
 
-def password_for(dorp: str) -> str:
-    return f"{dorp}MQTT"
-
-
-def area_for(dorp: str) -> str:
-    return dorp.lower()
+def dorp_namen() -> list[str]:
+    return list(DORPEN.keys())
 
 
 SENSOR_VELDEN = {

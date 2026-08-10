@@ -2,15 +2,12 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect WattWachters",
-        "description": "Enter the name of your city/village, as provided by your cooperative.",
+        "title": "Connect WattWachters NL",
+        "description": "Choose your city/village from the list.",
         "data": {
           "dorp": "City/village"
         }
       }
-    },
-    "error": {
-      "leeg": "Enter a city/village."
     },
     "abort": {
       "already_configured": "This city/village is already connected."

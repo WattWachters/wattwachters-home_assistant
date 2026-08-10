@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import API_BASE, UPDATE_INTERVAL, password_for, username_for
+from .const import API_BASE, DORPEN, UPDATE_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -25,7 +25,8 @@ class WattwachtersCoordinator(DataUpdateCoordinator[dict]):
             update_interval=UPDATE_INTERVAL,
         )
         self.dorp = dorp
-        self._auth = aiohttp.BasicAuth(username_for(dorp), password_for(dorp))
+        gegevens = DORPEN[dorp]
+        self._auth = aiohttp.BasicAuth(gegevens["username"], gegevens["password"])
 
     async def _async_update_data(self) -> dict:
         session = async_get_clientsession(self.hass)
